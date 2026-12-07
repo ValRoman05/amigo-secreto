@@ -1,0 +1,16 @@
+node_modules
+.svelte-kit
+build
+.env
+.env.*
+!.env.example
+database.sqlite
+database.sqlite-shm
+database.sqlite-wal
+tmp-test.sqlite
+tmp-test.sqlite-shm
+tmp-test.sqlite-wal
+.DS_Store
+Thumbs.db
+*.log
+vite.config.js.timestamp-*
