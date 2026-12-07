@@ -10,8 +10,11 @@
     "verificar-sorteo": "node scripts/verificar-sorteo.js"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "@neondatabase/serverless": "^1.2.2",
     "bcryptjs": "^3.0.3",
-    "pg": "^8.16.3"
+    "ws": "^8.18.3",
+    "ws": "^8.23.1"
   },
   "devDependencies": {
     "@sveltejs/adapter-auto": "^6.1.1",

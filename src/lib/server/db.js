@@ -1,9 +1,10 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import pg from 'pg';
+import { neonConfig, Pool } from '@neondatabase/serverless';
+import ws from 'ws';
 
-const { Pool } = pg;
+neonConfig.webSocketConstructor = ws;
 
 function cargarEnvLocal() {
 	const ruta = join(process.cwd(), '.env');
@@ -29,15 +30,18 @@ function cargarEnvLocal() {
 
 cargarEnvLocal();
 
-/** @type {InstanceType<typeof Pool> | null} */
+/** @type {Pool | null} */
 let pool = null;
 
 function obtenerPool() {
 	if (pool) return pool;
-	const connectionString = process.env.DATABASE_URL?.trim();
-	if (!connectionString) {
+	const cruda = process.env.DATABASE_URL?.trim();
+	if (!cruda) {
 		throw new Error('DATABASE_URL debe existir en .env');
 	}
+	const url = new URL(cruda);
+	url.searchParams.delete('channel_binding');
+	const connectionString = url.toString();
 	const remoto = /sslmode=require|neon\.tech/i.test(connectionString);
 	pool = new Pool({
 		connectionString,

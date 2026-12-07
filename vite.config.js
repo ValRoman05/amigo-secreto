@@ -4,9 +4,9 @@ import { defineConfig } from 'vite';
 export default defineConfig({
 	plugins: [sveltekit()],
 	ssr: {
-		external: ['pg']
+		external: ['@neondatabase/serverless', 'ws']
 	},
 	optimizeDeps: {
-		exclude: ['pg']
+		exclude: ['@neondatabase/serverless', 'ws']
 	}
 });
